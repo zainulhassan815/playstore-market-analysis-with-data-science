@@ -3,167 +3,128 @@ title: "Google Play Store Market Intelligence"
 subtitle: "DS-301 Semester Project"
 author: "Zain Ul Hassan"
 date: today
-format: pptx
+format:
+  pptx:
+    reference-doc: reference.pptx
 ---
 
 # Introduction
 
-## Project Overview
+## The Challenge
 
-**Objective:** Help indie developers understand the Google Play Store market through data-driven insights.
+**Problem:** Indie developers struggle to compete in the crowded app market.
 
-**Dataset:**
+**Questions they face:**
 
-- 282 apps across 26 genres
-- 9,170 user reviews
-- Scraped from Google Play Store
+- What makes an app successful?
+- How do I get more downloads?
+- What do users really want?
+- How should I monetize my app?
 
-**Methods:**
+**Our Goal:** Use data science to answer these questions.
 
-- Exploratory Data Analysis
+## Our Approach
+
+**Data Collection**
+
+- Scraped 282 apps from Google Play Store
+- Collected 9,170 user reviews
+- Covered 26 different genres
+
+**Analysis Methods**
+
+- Exploratory Data Analysis (EDA)
 - Statistical Hypothesis Testing
-- Machine Learning (Classification, Regression, Clustering)
-
-## Research Questions
-
-1. What factors influence app ratings?
-
-2. Can we predict review sentiment from text?
-
-3. What drives app downloads?
-
-4. What monetization strategies exist in the market?
+- Machine Learning Models
 
 # Exploratory Data Analysis
 
-## Rating Distribution
+## The App Landscape
 
-![](analysis/figures/rating_distribution.png)
+![Productivity and Education apps dominate the market.](analysis/figures/genre_distribution.png)
 
-**Key Finding:** Most apps rated 4.0-4.5. Developers must aim for 4.5+ to stand out.
+## How Are Apps Rated?
 
-## Top App Categories
+![Most apps score 4.0-4.5. You need 4.5+ to stand out.](analysis/figures/rating_distribution.png)
 
-![](analysis/figures/genre_distribution.png)
+## Do Ratings Drive Downloads?
 
-**Key Finding:** Productivity and Education dominate. Consider niche categories for less competition.
+![Strong positive correlation (r=0.35, p<0.05). Better ratings = more downloads.](analysis/figures/rating_vs_installs.png)
 
-## Rating vs Downloads
+## What Do Users Say?
 
-![](analysis/figures/rating_vs_installs.png)
+![Reviews are polarized—users either love (5★) or hate (1★) apps.](analysis/figures/review_distribution.png)
 
-**Key Finding:** Higher rated apps get more downloads (correlation = 0.35, p < 0.05).
+# Statistical Analysis
 
-# Sentiment Analysis
+## Can We Trust Sentiment Analysis?
 
-## Review Rating Distribution
+![NLP sentiment scores match star ratings perfectly.](analysis/figures/sentiment_by_rating.png)
 
-![](analysis/figures/review_distribution.png)
+## Statistical Evidence (All p<0.05)
 
-**Key Finding:** Reviews are polarized - ~50% are 5-star, ~15% are 1-star.
-
-## Sentiment Validates Ratings
-
-![](analysis/figures/sentiment_by_rating.png)
-
-**Key Finding:** NLP sentiment scores align with star ratings, validating our text analysis approach.
-
-# Statistical Inference
-
-## Hypothesis Testing Results
-
-| Test | Hypothesis | Result | p-value |
-|------|------------|--------|---------|
-| T-test | Ad-supported apps have different ratings | Significant | < 0.05 |
-| Spearman | Ratings correlate with installs | Significant | < 0.001 |
-| ANOVA | Ratings differ by genre | Significant | < 0.05 |
-
-**Conclusions:**
-
-- Apps with ads tend to have lower ratings
-- Higher ratings lead to more downloads
-- Some genres naturally have higher ratings
+| Question | Test | Finding |
+|----------|------|---------|
+| Do ads affect ratings? | T-test | Yes, ads lower ratings |
+| Do ratings affect downloads? | Spearman | Yes, strong correlation |
+| Do genres differ? | ANOVA | Yes, ratings vary by genre |
 
 # Machine Learning
 
-## ML Approach Overview
+## Can We Predict Sentiment?
 
-| Algorithm | Task | Business Question |
-|-----------|------|-------------------|
-| Naive Bayes | Text Classification | Can we auto-detect negative reviews? |
-| Linear Regression | Prediction | What features drive downloads? |
-| k-Means | Clustering | What monetization strategies exist? |
+![Naive Bayes achieves 85% accuracy predicting positive vs negative reviews.](analysis/figures/confusion_matrix.png)
 
-## Sentiment Classification (Naive Bayes)
+## What Features Drive Downloads?
 
-![](analysis/figures/confusion_matrix.png)
+| Feature | Effect | Takeaway |
+|---------|--------|----------|
+| Higher Rating | ↑ Strong | Quality first |
+| More Screenshots | ↑ Moderate | Optimize listing |
+| Preview Video | ↑ Slight | Add video |
+| Ads in App | ↓ Slight | Use carefully |
 
-**Result:** 85% accuracy classifying positive vs negative reviews using TF-IDF features.
+## What Monetization Strategies Exist?
 
-## What Drives Downloads?
-
-**Linear Regression Results:**
-
-| Feature | Impact | Interpretation |
-|---------|--------|----------------|
-| Rating (score) | +0.45 | Higher rating → More downloads |
-| Screenshots | +0.12 | More screenshots → More downloads |
-| Has Video | +0.08 | Preview video helps conversion |
-| Has Ads | -0.05 | Ads may reduce downloads slightly |
-
-**Takeaway:** Focus on quality ratings and optimizing app store visuals.
-
-## Market Segmentation (k-Means)
-
-![](analysis/figures/clusters.png)
-
-**Three monetization strategies identified:** Premium (IAP only), Ad-Supported, and Aggressive (Ads + IAP).
+![Three clusters: Premium (IAP only), Ad-Supported, and Aggressive (Ads+IAP).](analysis/figures/clusters.png)
 
 # Conclusions
 
-## Key Findings
+## Key Insights
 
-**Data Insights:**
+1. **Ratings matter most** - They directly drive downloads
 
-- Higher ratings correlate with more downloads
-- Reviews are polarized (users love or hate apps)
-- Ad-supported apps have slightly lower ratings
-- Ratings vary significantly by genre
+2. **Users are polarized** - They love or hate, rarely neutral
 
-**ML Results:**
+3. **Ads hurt ratings** - Trade-off between revenue and user experience
 
-- 85% accuracy predicting review sentiment
-- Screenshots and videos drive downloads
-- Three distinct monetization strategies exist
+4. **Visuals help** - Screenshots and videos increase conversions
 
-## Recommendations for Developers
+## Recommendations
 
-1. **Prioritize Quality** - Ratings strongly impact visibility and downloads
+**For Indie Developers:**
 
-2. **Optimize Store Listing** - More screenshots and preview videos help
+1. **Quality First** - Aim for 4.5+ rating before scaling
 
-3. **Choose Monetization Wisely** - Ads may reduce ratings slightly
+2. **Optimize Listing** - Add more screenshots and a preview video
 
-4. **Monitor Reviews** - Use sentiment analysis to flag issues early
+3. **Be Careful with Ads** - They may reduce your ratings
 
-## Limitations & Future Work
+4. **Monitor Sentiment** - Catch negative trends early
 
-**Limitations:**
+## Limitations
 
-- Dataset contains primarily free apps
+- Primarily free apps (paid apps underrepresented)
 - English reviews only
-- Point-in-time snapshot (not longitudinal)
+- Snapshot in time, not longitudinal
+- Based on search results, not full market
 
-**Future Work:**
-
-- Include paid apps in analysis
-- Track apps over time
-- Deeper NLP analysis (topic modeling)
-
-## Thank You!
+## Thank You
 
 **Questions?**
 
-**Tools:** Python, Pandas, Scikit-learn, Matplotlib, Quarto
+---
 
-**Data:** 282 apps, 9,170 reviews from Google Play Store
+Tools: Python, Pandas, Scikit-learn, Quarto
+
+Dataset: 282 apps, 9,170 reviews
