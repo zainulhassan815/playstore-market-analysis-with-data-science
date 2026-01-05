@@ -1,195 +1,118 @@
-# Play Store Market Intelligence
+# Google Play Store Market Intelligence
 
-A data science toolkit for analyzing Google Play Store apps and reviews, designed to help indie developers make data-driven decisions.
+A data science project analyzing Google Play Store apps and reviews to help indie developers make data-driven decisions.
 
-## Overview
+## Dataset
 
-This project provides market intelligence by analyzing real Google Play Store data:
-
-- **Data Collection**: Scrape app metadata and user reviews using `google-play-scraper`
-- **Exploratory Analysis**: Understand market dynamics, rating distributions, and pricing patterns
-- **Sentiment Analysis**: Extract insights from user reviews using NLP
-- **Machine Learning**: Predict app success and segment the market
-- **Interactive Dashboard**: Streamlit app for visualizing insights
+- **282 apps** across 26 genres
+- **9,170 user reviews**
+- Stored in SQLite database (`data/playstore.db`)
 
 ## Project Structure
 
 ```
-playstore-intelligence/
 ├── src/
-│   ├── scraper.py          # Data collection from Play Store
-│   ├── preprocessing.py    # Data cleaning and preparation
-│   ├── features.py         # Feature engineering
-│   ├── models.py           # ML models (Linear Regression, k-NN, k-Means)
-│   └── sentiment.py        # Sentiment analysis
+│   ├── database.py        # SQLite database operations
+│   ├── scraper.py         # Data collection from Play Store
+│   └── sentiment.py       # Sentiment analysis with TextBlob
 ├── data/
-│   ├── raw/                # Raw scraped data
-│   └── processed/          # Cleaned datasets
-├── dashboard/
-│   └── app.py              # Streamlit dashboard
+│   └── playstore.db       # SQLite database
 ├── analysis/
-│   └── eda.ipynb           # Exploratory data analysis notebook
-├── reports/
-│   └── figures/            # Generated visualizations
-├── pyproject.toml          # Project dependencies
-└── README.md
+│   ├── eda.ipynb          # Exploratory data analysis notebook
+│   └── figures/           # Generated visualizations
+├── presentation.qmd       # Quarto presentation source
+├── presentation.pptx      # Generated PowerPoint
+├── reference.pptx         # PowerPoint template for styling
+├── generate_figures.py    # Script to generate figures
+└── pyproject.toml         # Project dependencies
 ```
+
+## Key Findings
+
+1. **Ratings drive downloads** - Strong positive correlation (r=0.35, p<0.05)
+2. **Reviews are polarized** - Users either love (5★) or hate (1★) apps
+3. **Ads hurt ratings** - Apps with ads have statistically lower ratings
+4. **Visuals matter** - More screenshots and videos increase downloads
+
+## Machine Learning
+
+| Algorithm | Task | Result |
+|-----------|------|--------|
+| Naive Bayes | Sentiment Classification | 85% accuracy |
+| Linear Regression | Download Prediction | Rating is strongest predictor |
+| k-Means | Market Segmentation | 3 monetization strategies identified |
 
 ## Installation
 
-### Prerequisites
-
-- Python 3.10+
-- [uv](https://github.com/astral-sh/uv) (recommended) or pip
-
-### Setup
-
 ```bash
-# Clone the repository
-git clone https://github.com/yourusername/playstore-intelligence.git
-cd playstore-intelligence
-
-# Create virtual environment and install dependencies with uv
+# Create virtual environment
 uv venv
-source .venv/bin/activate  # On Windows: .venv\Scripts\activate
-uv pip install -e .
-
-# Or with pip
-python -m venv .venv
 source .venv/bin/activate
-pip install -e .
 
-# Download NLTK data for sentiment analysis
-python -c "import nltk; nltk.download('vader_lexicon')"
+# Install dependencies
+uv pip install -e .
 ```
 
-## Quick Start
+## Usage
 
-### 1. Collect Data
-
-```python
-from src.scraper import PlayStoreScraper
-from src.preprocessing import DataPreprocessor
-
-# Initialize scraper
-scraper = PlayStoreScraper()
-
-# Collect apps and reviews (adjust numbers as needed)
-apps_df, reviews_df = scraper.collect_all_categories(
-    n_apps_per_category=50,
-    reviews_per_app=200
-)
-
-# Clean and process the data
-preprocessor = DataPreprocessor()
-apps_clean, reviews_clean = preprocessor.process_and_save(apps_df, reviews_df)
-```
-
-### 2. Run Analysis
-
-```python
-from src.features import FeatureEngineer
-from src.sentiment import SentimentAnalyzer
-from src.models import AppModels
-
-# Feature engineering
-engineer = FeatureEngineer()
-apps_featured = engineer.engineer_app_features(apps_clean, reviews_clean)
-
-# Sentiment analysis
-analyzer = SentimentAnalyzer()
-insights = analyzer.generate_insights_report(reviews_clean)
-
-# Train models
-models = AppModels()
-X, y, features = models.prepare_regression_data(apps_featured)
-results = models.train_rating_predictor(X, y, features)
-```
-
-### 3. Launch Dashboard
+### Run Analysis Notebook
 
 ```bash
-streamlit run dashboard/app.py
+jupyter lab analysis/eda.ipynb
 ```
 
-## Features
+### Generate Presentation Figures
 
-### Data Collection
-
-- Scrape app metadata: title, rating, installs, price, description, etc.
-- Collect user reviews with pagination support
-- Rate limiting to avoid IP blocks
-- Support for multiple categories
-
-### Machine Learning Models
-
-| Model              | Purpose             | Target             |
-| ------------------ | ------------------- | ------------------ |
-| Linear Regression  | Predict app ratings | Rating (1-5)       |
-| k-NN Classifier    | Predict app success | Success/Struggling |
-| k-Means Clustering | Market segmentation | App clusters       |
-
-### Sentiment Analysis
-
-- Polarity scoring using TextBlob
-- Keyword extraction from positive/negative reviews
-- Feature request detection
-- Complaint analysis
-
-### Dashboard Pages
-
-1. **Market Overview**: Category distributions, rating patterns, market size
-2. **Competitor Analysis**: Compare apps side-by-side with radar charts
-3. **Review Intelligence**: Sentiment trends, top complaints/praises
-4. **Success Predictor**: Input app features, get success prediction
-
-## Example Insights
-
+```bash
+python generate_figures.py
 ```
-MARKET INSIGHTS:
-• Average app rating across categories: 4.1
-• 78% of apps are free
-• Apps updated within 30 days have 0.3 higher ratings on average
 
-TOP USER COMPLAINTS:
-• "crashes" - mentioned in 12% of 1-star reviews
-• "ads" - mentioned in 8% of negative reviews
-• "slow" - common performance complaint
+### Build Presentation
 
-FEATURE REQUESTS:
-• Dark mode
-• Offline support
-• Widget functionality
+```bash
+quarto render presentation.qmd
 ```
+
+### Customize Presentation Style
+
+1. Open `reference.pptx` in PowerPoint
+2. Edit slide masters (View → Slide Master)
+3. Save and re-run `quarto render presentation.qmd`
+
+## Presentation Sections
+
+The presentation is divided into 5 sections for easy group collaboration:
+
+| Section | Slides | Content |
+|---------|--------|---------|
+| Introduction | 2 | Challenge, Approach |
+| Exploratory Data Analysis | 4 | Genre, Ratings, Downloads, Reviews |
+| Statistical Analysis | 2 | Sentiment validation, Hypothesis tests |
+| Machine Learning | 3 | Classification, Regression, Clustering |
+| Conclusions | 4 | Insights, Recommendations, Limitations |
 
 ## Technologies
 
 - **Python 3.10+**
-- **Data**: pandas, numpy
+- **Data**: pandas, SQLite
 - **ML**: scikit-learn
-- **NLP**: TextBlob, NLTK
-- **Visualization**: matplotlib, seaborn, plotly
-- **Dashboard**: Streamlit
+- **NLP**: TextBlob
+- **Visualization**: matplotlib, seaborn
+- **Presentation**: Quarto
 - **Scraping**: google-play-scraper
 
 ## Course Coverage
 
-This project covers all major DS-301 topics:
+This project covers DS-301 topics:
 
 - Exploratory Data Analysis
 - Statistical Inference & Hypothesis Testing
 - Linear Regression
-- k-NN Classification
+- Naive Bayes Classification
 - k-Means Clustering
 - Feature Engineering
 - Data Visualization
-- Ethics in Data Science
 
 ## License
 
-MIT License - see LICENSE file for details.
-
-## Acknowledgments
-
-- [google-play-scraper](https://github.com/JoMingyu/google-play-scraper) for data collection
-- DS-301 Introduction to Data Science course
+MIT License
