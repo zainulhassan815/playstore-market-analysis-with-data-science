@@ -122,9 +122,3 @@ format:
 ## Thank You
 
 **Questions?**
-
----
-
-Tools: Python, Pandas, Scikit-learn, Quarto
-
-Dataset: 282 apps, 9,170 reviews
