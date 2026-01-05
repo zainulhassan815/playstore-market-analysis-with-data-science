@@ -10,143 +10,63 @@ format: pptx
 
 ## Project Overview
 
-::: columns
-::: {.column width="60%"}
-**Objective**
+**Objective:** Help indie developers understand the Google Play Store market through data-driven insights.
 
-Help indie developers understand the Google Play Store market through data-driven insights.
+**Dataset:**
 
-**Research Questions**
+- 282 apps across 26 genres
+- 9,170 user reviews
+- Scraped from Google Play Store
 
-1. What factors influence app ratings?
-2. Can we predict review sentiment?
-3. What drives app downloads?
-4. What monetization strategies exist?
-:::
-
-::: {.column width="40%"}
-**Dataset**
-
-| Metric | Value |
-|--------|-------|
-| Apps | 282 |
-| Reviews | 9,170 |
-| Genres | 26 |
-
-**Methods**
+**Methods:**
 
 - Exploratory Data Analysis
-- Statistical Testing
-- Machine Learning
-:::
-:::
+- Statistical Hypothesis Testing
+- Machine Learning (Classification, Regression, Clustering)
+
+## Research Questions
+
+1. What factors influence app ratings?
+
+2. Can we predict review sentiment from text?
+
+3. What drives app downloads?
+
+4. What monetization strategies exist in the market?
 
 # Exploratory Data Analysis
 
 ## Rating Distribution
 
-::: columns
-::: {.column width="55%"}
 ![](analysis/figures/rating_distribution.png)
-:::
 
-::: {.column width="45%"}
-**Key Findings**
-
-- Most apps rated **4.0-4.5**
-- Left-skewed distribution
-- Mean: 4.35
-- Very few apps below 3.0
-
-**Implication**
-
-High ratings are the norm - developers must aim for 4.5+ to stand out.
-:::
-:::
+**Key Finding:** Most apps rated 4.0-4.5. Developers must aim for 4.5+ to stand out.
 
 ## Top App Categories
 
-::: columns
-::: {.column width="55%"}
 ![](analysis/figures/genre_distribution.png)
-:::
 
-::: {.column width="45%"}
-**Key Findings**
-
-- **Productivity** and **Education** dominate
-- Entertainment and Finance follow
-- Long tail of niche categories
-
-**Implication**
-
-High competition in top categories - consider niche opportunities.
-:::
-:::
+**Key Finding:** Productivity and Education dominate. Consider niche categories for less competition.
 
 ## Rating vs Downloads
 
-::: columns
-::: {.column width="55%"}
 ![](analysis/figures/rating_vs_installs.png)
-:::
 
-::: {.column width="45%"}
-**Key Findings**
-
-- Positive correlation (r = 0.35)
-- Higher rated apps get more downloads
-- Statistically significant (p < 0.05)
-
-**Implication**
-
-Quality matters - improving ratings directly impacts downloads.
-:::
-:::
+**Key Finding:** Higher rated apps get more downloads (correlation = 0.35, p < 0.05).
 
 # Sentiment Analysis
 
 ## Review Rating Distribution
 
-::: columns
-::: {.column width="55%"}
 ![](analysis/figures/review_distribution.png)
-:::
 
-::: {.column width="45%"}
-**Key Findings**
-
-- Reviews are **polarized**
-- ~50% are 5-star
-- ~15% are 1-star
-- Middle ratings less common
-
-**Implication**
-
-Users either love or hate apps - focus on avoiding negative experiences.
-:::
-:::
+**Key Finding:** Reviews are polarized - ~50% are 5-star, ~15% are 1-star.
 
 ## Sentiment Validates Ratings
 
-::: columns
-::: {.column width="55%"}
 ![](analysis/figures/sentiment_by_rating.png)
-:::
 
-::: {.column width="45%"}
-**Key Findings**
-
-- Sentiment aligns with stars
-- 1-star = negative sentiment
-- 5-star = positive sentiment
-- Validates our text analysis
-
-**Implication**
-
-NLP sentiment analysis is reliable for monitoring user feedback.
-:::
-:::
+**Key Finding:** NLP sentiment scores align with star ratings, validating our text analysis approach.
 
 # Statistical Inference
 
@@ -154,15 +74,15 @@ NLP sentiment analysis is reliable for monitoring user feedback.
 
 | Test | Hypothesis | Result | p-value |
 |------|------------|--------|---------|
-| **T-test** | Ad-supported apps have different ratings | Significant | < 0.05 |
-| **Spearman** | Ratings correlate with installs | Significant | < 0.001 |
-| **ANOVA** | Ratings differ by genre | Significant | < 0.05 |
+| T-test | Ad-supported apps have different ratings | Significant | < 0.05 |
+| Spearman | Ratings correlate with installs | Significant | < 0.001 |
+| ANOVA | Ratings differ by genre | Significant | < 0.05 |
 
 **Conclusions:**
 
-- Apps with ads tend to have **lower ratings**
-- Higher ratings lead to **more downloads**
-- Some genres naturally have **higher ratings** than others
+- Apps with ads tend to have lower ratings
+- Higher ratings lead to more downloads
+- Some genres naturally have higher ratings
 
 # Machine Learning
 
@@ -170,128 +90,80 @@ NLP sentiment analysis is reliable for monitoring user feedback.
 
 | Algorithm | Task | Business Question |
 |-----------|------|-------------------|
-| **Naive Bayes** | Text Classification | Can we auto-detect negative reviews? |
-| **Linear Regression** | Prediction | What features drive downloads? |
-| **k-Means** | Clustering | What monetization strategies exist? |
+| Naive Bayes | Text Classification | Can we auto-detect negative reviews? |
+| Linear Regression | Prediction | What features drive downloads? |
+| k-Means | Clustering | What monetization strategies exist? |
 
-## Sentiment Classification
+## Sentiment Classification (Naive Bayes)
 
-::: columns
-::: {.column width="50%"}
 ![](analysis/figures/confusion_matrix.png)
-:::
 
-::: {.column width="50%"}
-**Naive Bayes Classifier**
-
-- Task: Positive vs Negative reviews
-- Accuracy: **~85%**
-- Uses TF-IDF text features
-
-**Application**
-
-Auto-flag negative reviews for developer attention.
-:::
-:::
+**Result:** 85% accuracy classifying positive vs negative reviews using TF-IDF features.
 
 ## What Drives Downloads?
 
-**Linear Regression Results**
+**Linear Regression Results:**
 
 | Feature | Impact | Interpretation |
 |---------|--------|----------------|
-| **Rating** | +0.45 | Higher rating → More downloads |
-| **Screenshots** | +0.12 | More screenshots → More downloads |
-| **Has Video** | +0.08 | Preview video helps |
-| **Ads** | -0.05 | Ads may hurt slightly |
+| Rating (score) | +0.45 | Higher rating → More downloads |
+| Screenshots | +0.12 | More screenshots → More downloads |
+| Has Video | +0.08 | Preview video helps conversion |
+| Has Ads | -0.05 | Ads may reduce downloads slightly |
 
-**Recommendation:** Focus on rating quality and app store visuals.
+**Takeaway:** Focus on quality ratings and optimizing app store visuals.
 
-## Market Segmentation
+## Market Segmentation (k-Means)
 
-::: columns
-::: {.column width="55%"}
 ![](analysis/figures/clusters.png)
-:::
 
-::: {.column width="45%"}
-**Three Strategies Identified**
-
-1. **Premium (IAP)** - No ads, quality focus
-2. **Ad-Supported** - Free with ads
-3. **Aggressive** - Both ads + IAP
-
-**Insight**
-
-Premium apps have highest ratings.
-:::
-:::
+**Three monetization strategies identified:** Premium (IAP only), Ad-Supported, and Aggressive (Ads + IAP).
 
 # Conclusions
 
 ## Key Findings
 
-::: columns
-::: {.column width="50%"}
-**Data Insights**
+**Data Insights:**
 
-1. Higher ratings = more downloads
-2. Reviews are polarized (love/hate)
-3. Ad-supported apps rate slightly lower
-4. Ratings vary significantly by genre
-:::
+- Higher ratings correlate with more downloads
+- Reviews are polarized (users love or hate apps)
+- Ad-supported apps have slightly lower ratings
+- Ratings vary significantly by genre
 
-::: {.column width="50%"}
-**ML Results**
+**ML Results:**
 
-1. 85% accuracy predicting sentiment
-2. Screenshots & videos drive downloads
-3. Three distinct monetization strategies
-:::
-:::
+- 85% accuracy predicting review sentiment
+- Screenshots and videos drive downloads
+- Three distinct monetization strategies exist
 
 ## Recommendations for Developers
 
-1. **Prioritize Quality**
-   - Ratings strongly impact visibility and downloads
+1. **Prioritize Quality** - Ratings strongly impact visibility and downloads
 
-2. **Optimize Store Listing**
-   - More screenshots and preview videos help
+2. **Optimize Store Listing** - More screenshots and preview videos help
 
-3. **Choose Monetization Wisely**
-   - Ads may reduce ratings slightly
+3. **Choose Monetization Wisely** - Ads may reduce ratings slightly
 
-4. **Monitor Reviews**
-   - Use sentiment analysis to flag issues early
+4. **Monitor Reviews** - Use sentiment analysis to flag issues early
 
 ## Limitations & Future Work
 
-::: columns
-::: {.column width="50%"}
-**Limitations**
+**Limitations:**
 
-- Primarily free apps
+- Dataset contains primarily free apps
 - English reviews only
-- Point-in-time snapshot
-- Limited to search results
-:::
+- Point-in-time snapshot (not longitudinal)
 
-::: {.column width="50%"}
-**Future Work**
+**Future Work:**
 
-- Include paid apps
-- Longitudinal analysis
-- Deeper NLP (topic modeling)
-- A/B testing recommendations
-:::
-:::
+- Include paid apps in analysis
+- Track apps over time
+- Deeper NLP analysis (topic modeling)
 
-## Thank You
+## Thank You!
 
 **Questions?**
 
----
+**Tools:** Python, Pandas, Scikit-learn, Matplotlib, Quarto
 
-**Tools Used:** Python, Pandas, Scikit-learn, Matplotlib, Quarto
-
-**Dataset:** 282 apps, 9,170 reviews from Google Play Store
+**Data:** 282 apps, 9,170 reviews from Google Play Store
